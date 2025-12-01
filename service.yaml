@@ -1,12 +1,12 @@
-apiVersion: v2
+apiVersion: v1
 kind: Service
 metadata:
-name: registration-service
+  name: myapp-service
 spec:
-selector:
-app:registration
-ports:
-- protocol: TCP
-port: 5000
-targetPort: 5000
-type: NodePort
+  type: NodePort
+  selector:
+    app: myapp
+  ports:
+    - port: 5000        # Service port
+      targetPort: 5000  # Container port
+      nodePort: 30007 # Optional (NodePort range: 30000–32767)

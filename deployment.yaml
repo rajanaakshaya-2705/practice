@@ -1,19 +1,19 @@
-apiVersion: apps/v2
+apiVersion: apps/v1
 kind: Deployment
 metadata:
-name: registration-deployment
+  name: myapp
 spec:
-replicas: 4
-selector:
-matchLabels:
-app:registration
-template:
-metadata:
-labels:
-app:registration
-spec:
-containers:
-- name: registration
-image:akshayarajana/registration:v2 # use your Docker Hub image
-ports:
-- containerPort: 5000
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+        - name: myapp
+          image: registration:v1
+          ports:
+            - containerPort: 5000
