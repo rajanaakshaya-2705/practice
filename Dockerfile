@@ -1,4 +1,3 @@
-Create a Dockerfile using below content. This defines how to containerize the app.
 # Use official Python base image
 FROM python:3.9-slim
 # Set working directory
